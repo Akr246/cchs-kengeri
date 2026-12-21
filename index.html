@@ -47,10 +47,6 @@ aside{background:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAo
 .menu button::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
 .menu button:hover,.menu button[aria-selected=true]{color:var(--gold);padding-left:15px;font-weight:400}
 .menu button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.menu .sub{display:none;padding:2px 0 6px}
-.menu .sub.open{display:block}
-.menu .sub a{display:block;font-size:14px;font-weight:300;color:#222;padding:8px 30px 8px 20px;border-bottom:1px dashed #bbb}
-.menu .sub a:hover{color:var(--gold);padding-left:26px}
 
 main{padding:50px clamp(18px,4vw,60px) 70px}
 section[role=tabpanel]{display:none}
@@ -186,7 +182,6 @@ footer .logo img{height:46px;width:auto}
   .menu{position:static;padding:22px 20px 10px}
   .menu h2{display:none}
   .menu .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-  .menu .sub{display:none!important}
   .banner .tag{width:auto;inset:auto 0 0 0;padding:16px 20px;background:rgba(255,255,255,.9)}
   .banner .tag br{display:none}
   .facts{grid-template-columns:minmax(0,1fr)}
@@ -234,14 +229,6 @@ footer .logo img{height:46px;width:auto}
       <div class="tabs" role="tablist" aria-label="CCHS">
         <div>
           <button role="tab" id="t-counselling" aria-controls="counselling" aria-selected="true" data-v="counselling">Centre for Counselling</button>
-          <div class="sub open" id="sub-counselling">
-            <a href="https://bkc.christuniversity.in/center/C/CCHS_kengeri/activities-">Activities</a>
-            <a class="open-hh" href="https://bkc.christuniversity.in/center/C/CCHS_kengeri/happiness-hub">Happiness Hub</a>
-            <a href="https://bkc.christuniversity.in/center/C/CCHS_kengeri/kv2026cchs">Kengeri Vibes 2026</a>
-            <a href="#our-team">Our Team</a>
-            <a class="open-rep" href="#counselling">Published Reports</a>
-            <a href="https://bkc.christuniversity.in/center/C/CCHS_kengeri/contactus">Contact Us</a>
-          </div>
         </div>
         <div>
           <button role="tab" id="t-health" aria-controls="health" aria-selected="false" data-v="health">Health Services</button>
@@ -421,13 +408,11 @@ footer .logo img{height:46px;width:auto}
 {
   const tabs=[...document.querySelectorAll('[role=tab]')];
   const names={counselling:'Centre for Counselling',health:'Health Services'};
-  const sub=document.getElementById('sub-counselling');
   function show(v,scroll){
     const team=v==='our-team';
     if(!names[v]) v='counselling';
     tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===v)));
     document.querySelectorAll('[role=tabpanel]').forEach(s=>s.classList.toggle('on',s.id===v));
-    sub.classList.toggle('open',v==='counselling');
     document.getElementById('crumb').textContent=names[v];
     if(team) setTimeout(()=>document.getElementById('our-team').scrollIntoView({behavior:'smooth'}),50);
     else if(scroll) document.querySelector('.wrap').scrollIntoView({behavior:'smooth'});
