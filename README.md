@@ -1,26 +1,16 @@
 # CCHS Kengeri Campus
 
-3D website for the Centre for Counselling and Health Services (CCHS), CHRIST (Deemed to be University), Bangalore Kengeri Campus.
+Website for the Centre for Counselling and Health Services (CCHS), CHRIST (Deemed to be University), Bangalore Kengeri Campus.
 
-It has two tabs:
-
-- **Centre for Counselling**: choose a programme and the camera flies to that counsellor's room. Also covers services, the Happiness Hub, Peer Education and the Kengeri Vibes calendar.
-- **Health Services**: opening hours, emergency contacts, services and medical camps.
-
-The campus model is a schematic, not a map.
-
-## Files
+The main page (`index.html`) has a left sidebar with two sections, **Centre for Counselling** (`#counselling`) and **Health Services** (`#health`), plus popups for the CCHS Collective 2026 video, the Happiness Hub, Peer Education and the CCHS Gallery.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page content, styling, counsellor list, hours and calendar |
-| `scene.js` | The 3D campus and the breathing dove, built with three.js |
-| `img/` | Logos and photographs |
-
-## Updating
-
-- Counsellors are in the `T` list near the end of `index.html`. If a room changes, also change `ROOMS` in `scene.js`.
-- Health Centre hours are in the `H` list, in minutes after midnight.
-- Awareness days are in the `V` list.
+| `index.html` | The whole page: content, styling and scripts (logos and banners are embedded) |
+| `*.mp4` | Videos shown in the popups |
+| `g*.jpg` | CCHS Gallery posters |
+| `pe*.jpg`, `hh*.jpg` | Peer Education and Happiness Hub photos |
+| `team*.jpg` | Counsellor photos |
+| `3d/` | The earlier 3D version of the site |
 
 No build step is needed. To preview it, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
