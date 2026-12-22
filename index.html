@@ -186,6 +186,9 @@ p strong{font-weight:600}
 .rcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:560px){.rcards{grid-template-columns:minmax(0,1fr)}}
 .ann{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.manif{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px;align-items:start}
+.manif video{width:100%;max-height:70vh;border-radius:12px;background:#000}
+@media (max-width:700px){.manif{grid-template-columns:minmax(0,1fr)}}
 .rep-cta{margin:26px 0 4px;text-align:center}
 .big-btn{min-height:48px;padding:0 26px;background:var(--blue);color:#fff;border:0;border-radius:9px 9px 0 0;font:500 15.5px Poppins,sans-serif;cursor:pointer}
 .big-btn:hover{background:var(--gold)}
@@ -372,6 +375,10 @@ footer .logo img{height:46px;width:auto}
         <figure class="posters"><button type="button" class="pe-th"><img src="consol2026.jpg" alt="Centre for Counselling, COUNSolidated Odd Semester Report 2026&ndash;2027" loading="lazy"></button><figcaption>COUNSolidated Odd Semester Report 2026&ndash;2027 (click to enlarge)</figcaption></figure>
         <a class="pdfcard" href="counsolidated-odd-2025.pdf" target="_blank" rel="noopener"><span class="pdfic">PDF</span><b>COUNSolidated &ndash; Odd Semester Report</b><span>Kengeri Campus, June to October 2025</span><em>Open report (PDF)</em></a>
       </div>
+        <div class="manif">
+          <video src="manifesto2026.mp4" controls playsinline preload="metadata"></video>
+          <div class="pdfcard"><span class="pdfic" style="background:var(--blue)">VIDEO</span><b>Happiness Manifesto &ndash; Odd Semester 2026&ndash;27</b><span>An illustrated reflection of creativity, connection and everyday wellbeing, Happiness Hub, CCHS Kengeri Campus</span></div>
+        </div>
       </div>
     </section>
 
