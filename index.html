@@ -271,7 +271,7 @@ footer .logo img{height:46px;width:auto}
           <button role="tab" id="t-event-reports" aria-controls="event-reports" aria-selected="false" data-v="event-reports">Event Reports</button>
         </div>
         <div>
-          <button role="tab" id="t-contacts" aria-controls="contacts" aria-selected="false" data-v="contacts">Contacts</button>
+          <button role="tab" id="t-contacts" aria-controls="contacts" aria-selected="false" data-v="contacts">Contact Us</button>
         </div>
       </div>
     </div>
@@ -363,7 +363,7 @@ footer .logo img{height:46px;width:auto}
     </section>
 
     <section id="contacts" role="tabpanel" aria-labelledby="t-contacts">
-      <h2 class="hd">Contacts</h2>
+      <h2 class="hd">Contact <span>Us</span></h2>
       <div class="ctc">
         <div class="ctc-card"><h4>Centre for Counselling and Health Services (CCHS)</h4><p><strong>Email:</strong> <a href="mailto:cchs.kengeri@christuniversity.in">cchs.kengeri@christuniversity.in</a></p><p class="talk"><strong>#Let&rsquo;s Talk</strong></p></div>
         <div class="ctc-card"><h4>Health Centre</h4><p>Dr. Seela Sara Mathew, Medical Officer</p><p><strong>Location:</strong> Ground floor, Block 3, Room No. 303</p><p><strong>Email:</strong> <a href="mailto:seela.mathew@christuniversity.in">seela.mathew@christuniversity.in</a></p></div>
@@ -478,7 +478,7 @@ footer .logo img{height:46px;width:auto}
 <script>
 {
   const tabs=[...document.querySelectorAll('[role=tab]')];
-  const names={counselling:'Centre for Counselling',health:'Health Services','centre-reports':'Centre Reports','event-reports':'Event Reports',contacts:'Contacts'};
+  const names={counselling:'Centre for Counselling',health:'Health Services','centre-reports':'Centre Reports','event-reports':'Event Reports',contacts:'Contact Us'};
   function show(v,scroll){
     const team=v==='our-team';
     if(!names[v]) v='counselling';
