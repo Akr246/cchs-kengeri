@@ -178,6 +178,13 @@ p strong{font-weight:600}
 .ctab td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
 .ctab td:nth-child(4){white-space:nowrap}
 .ctab tr:nth-child(even) td{background:var(--soft)}
+.rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 22px}
+.rcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:20px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.07);cursor:pointer;font:inherit;color:var(--ink);min-height:44px}
+.rcard b{font:600 18px Poppins,sans-serif;color:var(--blue)}.rcard span{font-size:14px;color:var(--muted)}.rcard .ric{font-size:26px;line-height:1;margin-bottom:6px}
+.rcard:hover{border-color:var(--gold)}
+.rcard[aria-pressed=true]{border-top-color:var(--gold);background:var(--soft)}.rcard[aria-pressed=true] b{color:var(--gold)}
+.rcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:560px){.rcards{grid-template-columns:minmax(0,1fr)}}
 .rep-cta{margin:26px 0 4px;text-align:center}
 .big-btn{min-height:48px;padding:0 26px;background:var(--blue);color:#fff;border:0;border-radius:9px 9px 0 0;font:500 15.5px Poppins,sans-serif;cursor:pointer}
 .big-btn:hover{background:var(--gold)}
@@ -318,7 +325,6 @@ footer .logo img{height:46px;width:auto}
 
 
 
-      <div class="verse">&ldquo;Come to me, all you who are weary and burdened, and I will give you rest.&rdquo;<small>Matthew 11:28</small></div>
     </section>
 
     <section id="health" role="tabpanel" aria-labelledby="t-health">
@@ -343,15 +349,25 @@ footer .logo img{height:46px;width:auto}
       </div>
       <p style="margin-top:22px">Through its dedicated services and proactive health initiatives, the Health Center plays a vital role in nurturing a safe, healthy, and supportive campus community. For medical assistance and queries, feel free to reach out.</p>
 
-      <div class="verse">&ldquo;Beloved, I pray that all may go well with you and that you may be in good health.&rdquo;<small>3 John 1:2</small></div>
     </section>
 
     <section id="centre-reports" role="tabpanel" aria-labelledby="t-centre-reports">
       <h2 class="hd">Centre <span>Reports</span></h2>
-      <p>Consolidated semester reports of the Centre for Counselling and Health Services, Kengeri Campus.</p>
-      <div class="consol">
+      <p>Reports of the Centre for Counselling and Health Services, Kengeri Campus.</p>
+      <div class="rcards">
+        <button type="button" class="rcard" aria-pressed="false" data-r="annual"><span class="ric">&#128197;</span><b>Annual Reports</b><span>Yearly reports of CCHS</span></button>
+        <button type="button" class="rcard" aria-pressed="true" data-r="semester"><span class="ric">&#128202;</span><b>Semester Reports</b><span>COUNSolidated semester reports</span></button>
+      </div>
+      <div class="rpanel" id="rp-annual" hidden>
+        <h3>Annual Reports</h3>
+        <p class="rnote">Annual reports will be added here soon.</p>
+      </div>
+      <div class="rpanel" id="rp-semester">
+        <h3>Semester Reports</h3>
+        <div class="consol">
         <figure class="posters"><button type="button" class="pe-th"><img src="consol2026.jpg" alt="Centre for Counselling, COUNSolidated Odd Semester Report 2026&ndash;2027" loading="lazy"></button><figcaption>COUNSolidated Odd Semester Report 2026&ndash;2027 (click to enlarge)</figcaption></figure>
         <a class="pdfcard" href="counsolidated-odd-2025.pdf" target="_blank" rel="noopener"><span class="pdfic">PDF</span><b>COUNSolidated &ndash; Odd Semester Report</b><span>Kengeri Campus, June to October 2025</span><em>Open report (PDF)</em></a>
+      </div>
       </div>
     </section>
 
@@ -365,7 +381,7 @@ footer .logo img{height:46px;width:auto}
     <section id="contacts" role="tabpanel" aria-labelledby="t-contacts">
       <h2 class="hd">Contact <span>Us</span></h2>
       <div class="ctc">
-        <div class="ctc-card"><h4>Centre for Counselling and Health Services (CCHS)</h4><p><strong>Email:</strong> <a href="mailto:cchs.kengeri@christuniversity.in">cchs.kengeri@christuniversity.in</a></p><p class="talk"><strong>#Let&rsquo;s Talk</strong></p></div>
+        <div class="ctc-card"><h4>Centre for Counselling</h4><p>Ms. Smitha Keeran Warrier, Senior Counsellor</p><p><strong>Location:</strong> 2nd Block, 3rd Floor, Room #249</p><p><strong>Email:</strong> <a href="mailto:cchs.kengeri@christuniversity.in">cchs.kengeri@christuniversity.in</a></p></div>
         <div class="ctc-card"><h4>Health Centre</h4><p>Dr. Seela Sara Mathew, Medical Officer</p><p><strong>Location:</strong> Ground floor, Block 3, Room No. 303</p><p><strong>Email:</strong> <a href="mailto:seela.mathew@christuniversity.in">seela.mathew@christuniversity.in</a></p></div>
         <div class="ctc-card"><h4>CHRIST (Deemed to be University), Bangalore Kengeri Campus</h4><p>Kanmanike, Kumbalgodu, Mysore Road, Bangalore, Karnataka 560074</p><p><strong>Phone:</strong> 080 62689800 / 9828 / 9820 / 9800</p></div>
       </div>
@@ -516,6 +532,9 @@ footer .logo img{height:46px;width:auto}
   const cres=document.getElementById('cres');
   function card(t){return '<article class="cc"><img src="'+t.img+'" alt="'+esc(t.n)+'" loading="lazy"><div><h4>'+esc(t.n)+'</h4><div class="role2">'+esc(t.r)+'</div><p class="ln"><strong>Block:</strong> '+esc(t.loc)+'</p><p class="ln"><strong>Phone:</strong> '+esc(t.ph)+'</p><p class="ln"><strong>'+(t.dl||'Departments')+':</strong> '+esc(t.d)+'</p><p class="ln"><a href="mailto:'+esc(t.e)+'">'+esc(t.e)+'</a></p></div></article>';}
   cres.innerHTML=team.map(card).join('');
+  const rc=[...document.querySelectorAll('.rcard')];
+  rc.forEach(b=>b.addEventListener('click',()=>{rc.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',String(on));document.getElementById('rp-'+x.dataset.r).hidden=!on;});}));
+
   document.getElementById('ctab').innerHTML=team.map(t=>'<tr><td>'+esc(t.n)+'</td><td>'+esc(t.r)+'</td><td>'+esc(t.loc)+'</td><td><a href="tel:'+t.ph.replace(/\s/g,'')+'">'+esc(t.ph)+'</a></td><td><a href="mailto:'+esc(t.e)+'">'+esc(t.e)+'</a></td></tr>').join('');
   const rm=document.getElementById('repmodal');
   document.querySelectorAll('.open-rep').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rm.classList.add('open');}));
