@@ -185,6 +185,7 @@ p strong{font-weight:600}
 .rcard[aria-pressed=true]{border-top-color:var(--gold);background:var(--soft)}.rcard[aria-pressed=true] b{color:var(--gold)}
 .rcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:560px){.rcards{grid-template-columns:minmax(0,1fr)}}
+.ann{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 .rep-cta{margin:26px 0 4px;text-align:center}
 .big-btn{min-height:48px;padding:0 26px;background:var(--blue);color:#fff;border:0;border-radius:9px 9px 0 0;font:500 15.5px Poppins,sans-serif;cursor:pointer}
 .big-btn:hover{background:var(--gold)}
@@ -360,7 +361,10 @@ footer .logo img{height:46px;width:auto}
       </div>
       <div class="rpanel" id="rp-annual" hidden>
         <h3>Annual Reports</h3>
-        <p class="rnote">Annual reports will be added here soon.</p>
+        <div class="ann">
+          <a class="pdfcard" href="annual-counselling-2025-26.pdf" target="_blank" rel="noopener"><span class="pdfic">PDF</span><b>Annual Report &ndash; Counselling Centre 2025&ndash;26</b><span>Centre for Counselling, Kengeri Campus</span><em>Open report (PDF)</em></a>
+          <a class="pdfcard" href="annual-happiness-hub-2025-26.pdf" target="_blank" rel="noopener"><span class="pdfic">PDF</span><b>Happiness Hub &ndash; Annual Report 2025&ndash;26</b><span>Happiness Hub, CCHS Kengeri Campus</span><em>Open report (PDF)</em></a>
+        </div>
       </div>
       <div class="rpanel" id="rp-semester">
         <h3>Semester Reports</h3>
