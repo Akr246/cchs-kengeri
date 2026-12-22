@@ -277,9 +277,6 @@ footer .logo img{height:46px;width:auto}
         <div>
           <button role="tab" id="t-event-reports" aria-controls="event-reports" aria-selected="false" data-v="event-reports">Event Reports</button>
         </div>
-        <div>
-          <button role="tab" id="t-contacts" aria-controls="contacts" aria-selected="false" data-v="contacts">Contact Us</button>
-        </div>
       </div>
     </div>
   </aside>
@@ -385,16 +382,6 @@ footer .logo img{height:46px;width:auto}
       <p class="rnote">Reports open as PDF files on the CHRIST University website. See all reports on the <a href="https://bkc.christuniversity.in/center/C/CCHS_kengeri/cchskc_reports">CCHS Reports page</a>.</p>
     </section>
 
-    <section id="contacts" role="tabpanel" aria-labelledby="t-contacts">
-      <h2 class="hd">Contact <span>Us</span></h2>
-      <div class="ctc">
-        <div class="ctc-card"><h4>Centre for Counselling</h4><p>Ms. Smitha Keeran Warrier, Senior Counsellor</p><p><strong>Location:</strong> 2nd Block, 3rd Floor, Room #249</p><p><strong>Email:</strong> <a href="mailto:cchs.kengeri@christuniversity.in">cchs.kengeri@christuniversity.in</a></p></div>
-        <div class="ctc-card"><h4>Health Services</h4><p>Dr. Seela Sara Mathew, Medical Officer</p><p><strong>Location:</strong> Ground floor, Block 3, Room No. 303</p><p><strong>Email:</strong> <a href="mailto:seela.mathew@christuniversity.in">seela.mathew@christuniversity.in</a></p></div>
-        <div class="ctc-card"><h4>CHRIST (Deemed to be University), Bangalore Kengeri Campus</h4><p>Kanmanike, Kumbalgodu, Mysore Road, Bangalore, Karnataka 560074</p><p><strong>Phone:</strong> 080 62689800 / 9828 / 9820 / 9800</p></div>
-      </div>
-      <h3>Counsellors</h3>
-      <div class="tablewrap"><table class="ctab"><thead><tr><th>Name</th><th>Role</th><th>Location</th><th>Phone</th><th>Email</th></tr></thead><tbody id="ctab"></tbody></table></div>
-    </section>
 
   </main>
 </div>
@@ -501,7 +488,7 @@ footer .logo img{height:46px;width:auto}
 <script>
 {
   const tabs=[...document.querySelectorAll('[role=tab]')];
-  const names={counselling:'Centre for Counselling',health:'Health Services','centre-reports':'Centre Reports','event-reports':'Event Reports',contacts:'Contact Us'};
+  const names={counselling:'Centre for Counselling',health:'Health Services','centre-reports':'Centre Reports','event-reports':'Event Reports'};
   function show(v,scroll){
     const team=v==='our-team';
     if(!names[v]) v='counselling';
@@ -542,7 +529,7 @@ footer .logo img{height:46px;width:auto}
   const rc=[...document.querySelectorAll('.rcard')];
   rc.forEach(b=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-pressed')==='true';rc.forEach(x=>{const on=x===b&&!was;x.setAttribute('aria-pressed',String(on));document.getElementById('rp-'+x.dataset.r).hidden=!on;});}));
 
-  document.getElementById('ctab').innerHTML=team.map(t=>'<tr><td>'+esc(t.n)+'</td><td>'+esc(t.r)+'</td><td>'+esc(t.loc)+'</td><td><a href="tel:'+t.ph.replace(/\s/g,'')+'">'+esc(t.ph)+'</a></td><td><a href="mailto:'+esc(t.e)+'">'+esc(t.e)+'</a></td></tr>').join('');
+  const ctb=document.getElementById('ctab');if(ctb)ctb.innerHTML=team.map(t=>'<tr><td>'+esc(t.n)+'</td><td>'+esc(t.r)+'</td><td>'+esc(t.loc)+'</td><td><a href="tel:'+t.ph.replace(/\s/g,'')+'">'+esc(t.ph)+'</a></td><td><a href="mailto:'+esc(t.e)+'">'+esc(t.e)+'</a></td></tr>').join('');
   const rm=document.getElementById('repmodal');
   document.querySelectorAll('.open-rep').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rm.classList.add('open');}));
   document.getElementById('close-rep').addEventListener('click',()=>rm.classList.remove('open'));
